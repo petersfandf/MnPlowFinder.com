@@ -6,6 +6,7 @@ import { Phone, Globe, MapPin, Check, Clock, ArrowRight, Star, ShieldCheck } fro
 import { Link } from "wouter";
 import { siteConfig } from "@/config";
 import { canRevealPhone, recordPhoneReveal, decodePhone } from "@/lib/utils";
+import { providerPath } from "@/lib/routes";
 import { toast } from "sonner"; // Assuming sonner is installed as it was in package list
 
 export interface Provider {
@@ -38,8 +39,7 @@ interface ProviderCardProps {
 }
 
 export function ProviderCard({ provider }: ProviderCardProps) {
-  // Generate a SEO friendly slug
-  const slug = provider.name.toLowerCase().replace(/\s+/g, '-');
+  const detailPath = providerPath(provider);
   
   // State for press-and-hold functionality
   const [showPhone, setShowPhone] = useState(false);
@@ -161,7 +161,7 @@ export function ProviderCard({ provider }: ProviderCardProps) {
                 </span>
               )}
             </div>
-            <Link href={`/provider/${provider.id}/${slug}`}>
+            <Link href={detailPath}>
               <a className="hover:underline hover:text-blue-600 transition-colors">
                 <CardTitle className="text-xl font-bold text-slate-900">{provider.name}</CardTitle>
               </a>
@@ -224,7 +224,7 @@ export function ProviderCard({ provider }: ProviderCardProps) {
       <CardFooter className="pt-3 border-t bg-slate-50/50 flex flex-col gap-2">
         <div className="flex gap-3 w-full">
           <Button asChild className="flex-1 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-blue-600">
-            <Link href={`/provider/${provider.id}/${slug}`}>
+            <Link href={detailPath}>
               View Details <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>

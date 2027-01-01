@@ -42,7 +42,7 @@ function AppRoutes() {
       <Route path="/" component={Home} />
       <Route path="/about" component={About} />
       <Route path="/partner" component={Partner} />
-      <Route path="/provider/:id/:slug" component={ProviderPage} />
+      <Route path="/provider/:id/:slug"><ProviderPage /></Route>
       <Route path="/claim-listing" component={ClaimListing} />
       {/* Catch-all for both Cities and Providers */}
       <Route path="/:slug" component={DynamicSlugPage} />
