@@ -29,6 +29,11 @@ test('actual React city and provider components render every supported canonical
       assert.ok(render(cityPath(city), DynamicSlugPage).includes(expected), city);
       assert.ok(render(`/${slugify(city)}/`, DynamicSlugPage).includes(expected), city + ' alias');
     }
+    for (const city of ["Rochester", "Byron", "Stewartville", "Kasson"]) {
+      const html = render(cityPath(city), DynamicSlugPage);
+      assert.ok(html.includes("/provider/106/ice-dam-usa"), city);
+    }
+    assert.ok(!render(cityPath("Lake City"), DynamicSlugPage).includes("/provider/106/ice-dam-usa"));
     for (const provider of providers) {
       const expected = escapeText(provider.name);
       assert.ok(render(providerPath(provider), ProviderPage).includes(expected), provider.name);

@@ -36,6 +36,21 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mnplowfinder.com/byron-mn-snow-removal</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mnplowfinder.com/stewartville-mn-snow-removal</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mnplowfinder.com/kasson-mn-snow-removal</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mnplowfinder.com/frontenac-mn-snow-removal</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -142,6 +157,11 @@
   </url>
   <url>
     <loc>https://mnplowfinder.com/provider/105/reshine-services-llc</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mnplowfinder.com/provider/106/ice-dam-usa</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

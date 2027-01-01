@@ -21,6 +21,11 @@ export interface Provider {
   commercial: boolean;
   ruralDriveways: boolean;
   twentyFourSeven: boolean;
+  logo?: string;
+  email?: string;
+  summary?: string;
+  serviceAreaOnly?: boolean;
+  emergencyCallsOnly?: boolean;
   phone?: string; // Optional now as we might use phoneEncoded
   phoneEncoded?: string; // New field
   website: string;
@@ -133,7 +138,8 @@ export function ProviderCard({ provider }: ProviderCardProps) {
     <Card className={`flex flex-col h-full hover:shadow-md transition-shadow duration-200 ${provider.featured ? 'border-blue-400 shadow-sm ring-1 ring-blue-400/30' : 'border-slate-200'}`}>
       <CardHeader className="pb-3">
         <div className="flex justify-between items-start gap-4">
-          <div>
+          <div className={provider.logo ? "w-full" : undefined}>
+            {provider.logo && <img src={provider.logo} alt="" className="float-right ml-2" style={{width:76,maxHeight:50,objectFit:"contain"}} />}
             <div className="flex items-center gap-2 mb-1 flex-wrap">
               {provider.featured && (
                 <>
@@ -169,7 +175,7 @@ export function ProviderCard({ provider }: ProviderCardProps) {
             <div className="flex flex-col gap-1 mt-1">
               <div className="flex items-center text-sm text-slate-500 gap-1">
                 <MapPin className="h-3.5 w-3.5" />
-                {provider.city} • Serving: {provider.serviceAreas.join(", ")}
+                {!provider.serviceAreaOnly && provider.city + " • "}Serving: {provider.serviceAreas.join(", ")}
               </div>
               {provider.featured && provider.rating && (
                 /* <div className="flex items-center gap-1">
@@ -192,7 +198,7 @@ export function ProviderCard({ provider }: ProviderCardProps) {
       </CardHeader>
       <CardContent className="flex-grow pb-3">
         <p className="text-sm text-slate-600 mb-4 line-clamp-3">
-          {provider.description}
+          {provider.summary || provider.description}
         </p>
         
         <div className="flex flex-wrap gap-1.5 mb-4">
@@ -216,7 +222,7 @@ export function ProviderCard({ provider }: ProviderCardProps) {
           )}
           {provider.twentyFourSeven && (
             <span className="flex items-center gap-1 bg-green-50 text-green-700 px-2 py-1 rounded-full">
-              <Clock className="h-3 w-3" /> 24/7 Service
+              <Clock className="h-3 w-3" /> {provider.emergencyCallsOnly ? "24/7 calls" : "24/7 Service"}
             </span>
           )}
         </div>

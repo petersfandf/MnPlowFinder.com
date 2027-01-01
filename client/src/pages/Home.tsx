@@ -365,7 +365,7 @@ export function Home() {
           ) : (
             <div className="animate-in fade-in duration-500">
               <ProviderMap 
-                providers={providersData as unknown as Provider[]} 
+                providers={filteredProviders}
                 onSelectCity={(city) => {
                   setSelectedCity(city);
                   setViewMode("list");

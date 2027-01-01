@@ -163,12 +163,13 @@ export function ProviderPage({ provider: propProvider }: { provider?: Provider }
               )}
               
               <div className="flex flex-col md:flex-row justify-between items-start gap-4 mb-6 pt-4">
-                <div>
-                  <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-2">{provider.name}</h1>
+                <div className={provider.logo ? "w-full" : undefined}>
+                  {provider.logo && <img src={provider.logo} alt="" className="float-right ml-2" style={{width:76,maxHeight:50,objectFit:"contain"}} />}
+                  <h1 style={provider.logo ? {fontSize:"clamp(21px,6vw,36px)"} : undefined} className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-2">{provider.name}</h1>
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center text-slate-500 gap-2">
                       <MapPin className="h-4 w-4" />
-                      <span className="text-lg">Based in <span className="font-semibold text-slate-700">{provider.city}</span></span>
+                      <span className="text-lg">{provider.serviceAreaOnly ? "Serving" : "Based in"} <span className="font-semibold text-slate-700">{provider.city}</span></span>
                     </div>
                     {provider.featured && provider.rating && (
                       <div className="flex items-center gap-2 mt-1">
@@ -190,7 +191,7 @@ export function ProviderPage({ provider: propProvider }: { provider?: Provider }
                 </div>
                 {provider.twentyFourSeven && (
                   <Badge className="bg-green-100 text-green-800 hover:bg-green-200 border-green-200 px-3 py-1 text-sm mt-2 md:mt-0">
-                    <Clock className="h-3 w-3 mr-1" /> 24/7 Service Available
+                    <Clock className="h-3 w-3 mr-1" /> {provider.emergencyCallsOnly ? "24/7 emergency calls" : "24/7 Service Available"}
                   </Badge>
                 )}
               </div>
@@ -230,8 +231,8 @@ export function ProviderPage({ provider: propProvider }: { provider?: Provider }
                   {provider.description}
                 </p>
                 <p className="text-slate-600 leading-relaxed mt-4">
-                  Serving the greater {provider.city} area including {provider.serviceAreas.join(", ")}. 
-                  We are committed to reliable snow removal to keep your property safe and accessible all winter long.
+                  {provider.serviceAreaOnly ? "Call to confirm crew availability and scheduling." : <>Serving the greater {provider.city} area including {provider.serviceAreas.join(", ")}.
+                  We are committed to reliable snow removal to keep your property safe and accessible all winter long.</>}
                 </p>
               </div>
             </div>
@@ -285,6 +286,7 @@ export function ProviderPage({ provider: propProvider }: { provider?: Provider }
                   </Button>
                 )}
                 
+                {provider.email && <a className="block text-center text-blue-600" href={`mailto:${provider.email}`}>{provider.email}</a>}
                 {provider.website && (
                   <Button variant="outline" size="lg" className="w-full text-base h-12" asChild>
                     <a href={provider.website} target="_blank" rel="noopener noreferrer">

@@ -366,5 +366,43 @@
     "sources": [
       "https://www.facebook.com/ReShineServicesLLC"
     ]
+  },
+  {
+    "id": 106,
+    "name": "Ice Dam USA",
+    "city": "Rochester",
+    "serviceAreas": [
+      "Rochester",
+      "Byron",
+      "Stewartville",
+      "Kasson"
+    ],
+    "services": [
+      "Rooftop snow removal",
+      "Ice dam removal",
+      "Gutter ice removal",
+      "Ice dam prevention"
+    ],
+    "residential": true,
+    "commercial": true,
+    "ruralDriveways": false,
+    "twentyFourSeven": true,
+    "emergencyCallsOnly": true,
+    "serviceAreaOnly": true,
+    "logo": "/ice-dam-usa.png",
+    "email": "info@icedamusa.com",
+    "phoneEncoded": "ODU1LTQ2OC00MjMz",
+    "website": "https://www.icedamusa.com/",
+    "summary": "Roof snow removal and low-pressure steam ice dam removal for homes and businesses.",
+    "description": "Ice Dam USA clears snow from residential and commercial roofs and uses low-pressure steam to remove ice dams and gutter ice. The team also offers ice dam prevention and takes emergency calls around the clock.",
+    "featured": false,
+    "accepting": false,
+    "limited": false,
+    "waitlist": false,
+    "closed": false,
+    "sources": [
+      "https://www.icedamusa.com/minnesota/rochester-ice-dam-removal/",
+      "https://www.icedamusa.com/services/"
+    ]
   }
 ]

@@ -69,11 +69,15 @@ export function ProviderMap({ providers, onSelectCity }: ProviderMapProps) {
     return 1; // unknown
   };
 
+  const visibleCities = Object.keys(providersByCity).filter(city => providersByCity[city].length);
+  const bounds = visibleCities.map((city): [number, number] => [cityCoordinates[city].lat, cityCoordinates[city].lng]);
+
   return (
     <div className="h-[500px] w-full rounded-xl overflow-hidden shadow-md border border-slate-200 z-0">
       <MapContainer 
-        center={centerPos} 
-        zoom={9} 
+        key={visibleCities.join("|")}
+        bounds={bounds.length ? bounds : [centerPos]}
+        boundsOptions={{ padding: [36, 48], maxZoom: 11 }}
         style={{ height: "100%", width: "100%" }}
         scrollWheelZoom={false}
       >
@@ -104,7 +108,8 @@ export function ProviderMap({ providers, onSelectCity }: ProviderMapProps) {
 
           return (
             <Marker 
-              key={city} 
+              key={city}
+              title={city}
               position={[coords.lat, coords.lng]}
               icon={customIcon}
             >
