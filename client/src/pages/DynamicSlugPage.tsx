@@ -4,7 +4,7 @@ import providersData from "@/data/providers.json";
 import { CityPage } from "./CityPage";
 import { ProviderPage } from "./ProviderPage";
 import NotFound from "./not-found";
-import { slugify } from "@/lib/utils";
+import { directoryCities, resolveCitySlug, slugify } from "@/lib/routes";
 import { Provider } from "@/components/ProviderCard";
 
 export function DynamicSlugPage() {
@@ -17,11 +17,7 @@ export function DynamicSlugPage() {
   const slug = rawSlug.toLowerCase().replace(/\/$/, "");
 
   // 1. Check if it's a City Page
-  const isCity = SUGGESTED_CITIES.some(city => {
-    const shortSlug = city.toLowerCase().replace(/\s+/g, '-');
-    const longSlug = `${shortSlug}-mn-snow-removal`;
-    return slug === shortSlug || slug === longSlug;
-  });
+  const isCity = resolveCitySlug(slug, directoryCities(SUGGESTED_CITIES, providersData));
 
   if (isCity) {
     return <CityPage />;
